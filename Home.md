@@ -7,8 +7,10 @@ Starting with [lbernstone's arduino-esp32-solo](https://github.com/lbernstone/ar
 
 The latter branch's name gives a clue as to the major difference from the former: it has MAC address CRC validation essentially disabled (it still checks it, but the log message is downgraded from `error`, and the `abort()` call is removed) so that the module doesn't get stuck in a boot loop.  All of its static libraries from `arduino-esp32-solo` have also been replaced with versions which I compiled myself, whereas the `solo/*` branch simply uses lbernstone's.
 
-## Use with PlatformIO
+## Use with PlatformIO v4.x
 The primary reason that this repository exists is to simplify the use of single-core ESP32 modules with PlatformIO, avoiding the main issues with `arduino-esp32-solo` - the need to manually overwrite files within the PlatformIO framework packages, and the inability to seamlessly work with both single-core and the more common dual-core ESP32 modules.
+
+**Note: PlatformIO v4.x is required**, as earlier versions don't support the `platform_packages` config option.
 
 ### PlatformIO (direct)
 To use these branches with PlatformIO directly, add the following to your project's `platformio.ini`:
